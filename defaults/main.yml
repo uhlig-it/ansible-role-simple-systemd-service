@@ -9,3 +9,7 @@ systemd:
   start_limit_interval: 5m
   start_limit_burst: 20
   hardening: true
+  # Arbitrary extra [Service] directives, appended verbatim after the
+  # hardening block (systemd: the last occurrence of a key wins, so these can
+  # override `hardening: true`'s defaults, e.g. ProtectSystem=strict).
+  extra_unit_options: []

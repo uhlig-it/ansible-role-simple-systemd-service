@@ -18,6 +18,8 @@ This replaces the role's previous two modes (a root-running system service and a
 ```yaml
 program:
   binary: /tmp/hello.amd64            # binary to deploy: local path, or https:// URL to a tarball
+  binary_checksum: sha256:1b41c20...  # optional; verify a remote archive's SHA-256 before installing it
+                                      #   (ansible get_url checksum syntax, e.g. "sha256:<hex>")
   name: hello                         # service name: /etc/systemd/system/hello.service
   description: Says hello in a random language
   runtime_user: hello                 # REQUIRED: dedicated system user the service runs as
@@ -43,11 +45,17 @@ systemd:
   restart: on-failure
   restart_sec: 3s
   hardening: true                     # NoNewPrivileges=true, PrivateTmp=true, ProtectSystem=full
+  extra_unit_options: []              # optional: extra [Service] directives appended after the
+                                      #   hardening block; use to tighten (or extend) the defaults,
+                                      #   e.g. "ProtectHome=yes", "RestrictAddressFamilies=AF_UNIX AF_INET"
 ```
 
-If `program.binary` is a URL, the archive is downloaded and **only** the executable named `{{ program.name }}` is extracted from it (it may live anywhere inside the archive) and installed as `/usr/local/bin/{{ program.name }}`; any other content of the archive is discarded.
+If `program.binary` is a URL, the archive is downloaded (verified against
+`program.binary_checksum` when given) and **only** the executable named
+`{{ program.name }}` is extracted from it (it may live anywhere inside the
+archive) and installed as `/usr/local/bin/{{ program.name }}`; any other
+content of the archive is discarded.
 
 # TODO
 
 * Support [readyness and liveness](https://vincent.bernat.ch/en/blog/2017-systemd-golang)
-* Checksum verification for remote binaries

@@ -20,6 +20,9 @@
           name: static-web-server
           description: Serves a directory
           binary: https://github.com/joseluisq/static-web-server/releases/download/v2.5.0/static-web-server-v2.5.0-x86_64-unknown-linux-gnu.tar.gz
+          # Verified against the release's SHA256SUM file (cross-checked on
+          # 2026-09-12); mismatches must abort the download.
+          binary_checksum: sha256:685f33314584407c8055f96c067a2f4d2b0b71680ff432c2baa0e2916f9b47dd
           parameters:
             - "--port 8787"
             - "--root /var/www"

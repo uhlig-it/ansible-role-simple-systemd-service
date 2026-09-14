@@ -1,9 +1,11 @@
 # {{ ansible_managed }}
 
+{% set hardening_target = systemd.target | default('network-online.target') %}
+
 [Unit]
 Description={{ program.description }}
-Wants={{ systemd.target }}
-After={{ systemd.target }}
+Wants={{ hardening_target }}
+After={{ hardening_target }}
 {% if systemd["start_limit_interval"] is defined %}
 StartLimitIntervalSec={{ systemd.start_limit_interval }}
 {% endif %}
@@ -19,6 +21,9 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
 {% endif %}
+{% for option in systemd.extra_unit_options | default([]) %}
+{{ option }}
+{% endfor %}
 WorkingDirectory={{ program.working_directory | default(program.data_dir | default('/')) }}
 {% if program["timer"] is defined and (program["timer"] | length > 0) %}
 Type=oneshot

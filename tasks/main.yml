@@ -75,11 +75,16 @@
         suffix: "{{ program.name }}"
       register: program_staging_dir
 
+    - name: Archive is downloaded (SHA-256 verified when program.binary_checksum is set)
+      ansible.builtin.get_url:
+        url: "{{ program.binary }}"
+        dest: "{{ program_staging_dir.path }}/{{ program.name }}.tar.gz"
+        checksum: "{{ program.binary_checksum | default(omit) }}"
+
     - name: Archive is unpacked into the staging directory
       ansible.builtin.unarchive:
-        src: "{{ program.binary }}"
+        src: "{{ program_staging_dir.path }}/{{ program.name }}.tar.gz"
         dest: "{{ program_staging_dir.path }}"
-        remote_src: true
 
     - name: The archive's binary is located
       ansible.builtin.find:
