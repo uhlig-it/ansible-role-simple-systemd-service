@@ -85,6 +85,7 @@
       ansible.builtin.unarchive:
         src: "{{ program_staging_dir.path }}/{{ program.name }}.tar.gz"
         dest: "{{ program_staging_dir.path }}"
+        remote_src: true
 
     - name: The archive's binary is located
       ansible.builtin.find:
