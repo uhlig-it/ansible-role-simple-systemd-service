@@ -33,6 +33,11 @@ program:
                                       # also the service's working directory
   working_directory: /var/lib/hello   # optional; defaults to data_dir, or / if unset
   groups: []                          # optional supplementary groups for runtime_user
+  runtime_user_home: /nonexistent     # optional; home directory for runtime_user, defaults to
+                                      # data_dir (or /nonexistent). Set the same value when several
+                                      # services share one runtime_user, otherwise the role tries to
+                                      # change the account's home on every deploy (usermod fails while
+                                      # the user has running processes).
   timer:                              # zero or more of OnActiveSec, OnBootSec, OnStartupSec,
                                       # OnUnitActiveSec, OnUnitInactiveSec (see systemd.timer(5));
                                       # if left empty, the binary is assumed to run as a daemon.

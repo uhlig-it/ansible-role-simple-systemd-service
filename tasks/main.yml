@@ -23,7 +23,7 @@
     name: "{{ program.runtime_user }}"
     system: true
     shell: /usr/sbin/nologin
-    home: "{{ program.data_dir | default('/nonexistent') }}"
+    home: "{{ program.runtime_user_home | default(program.data_dir | default('/nonexistent')) }}"
     create_home: false
     groups: "{{ program.groups | default(omit, true) }}"
     append: "{{ (program.groups | default([])) | length > 0 }}"
